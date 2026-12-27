@@ -10,6 +10,10 @@ import healthRoutes from "./routes/health.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
+import categoryRoutes from "./routes/category.routes.js";
+import productRoutes from "./routes/product.routes.js";
+import productAssetsRoutes from "./routes/product-assets.routes.js";
+import inventoryRoutes from "./routes/inventory.routes.js";
 import notFoundHandler from "./middleware/not-found.middleware.js";
 import errorHandler from "./middleware/error.middleware.js";
 
@@ -57,6 +61,10 @@ app.use("/api/health", healthRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/categories", categoryRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/products", productAssetsRoutes);
+app.use("/api/inventory", inventoryRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
