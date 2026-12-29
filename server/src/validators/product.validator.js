@@ -12,8 +12,14 @@ const variantSchema = z.object({
   color: z.string().trim().max(50).nullable().optional(),
   colorHex: z.string().regex(/^#[0-9A-Fa-f]{6}$/).nullable().optional(),
   stockQuantity: z.number().int().min(0).default(0),
-  isAvailable: z.boolean().default(true)
-}).strict();
+  isAvailable: z.boolean().optional()
+}).strict().refine(
+  data => !(data.isAvailable === true && data.stockQuantity === 0),
+  {
+    message: "A variant with zero stock cannot be available.",
+    path: ["isAvailable"]
+  }
+);
 
 const imageSchema = z.object({
   url: z.string().url().max(2048),

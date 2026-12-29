@@ -66,7 +66,10 @@ export const createProduct = async (data, userId) => {
           create: images
         },
         variants: {
-          create: variants
+          create: variants.map(variant => ({
+            ...variant,
+            isAvailable: variant.isAvailable ?? variant.stockQuantity > 0
+          }))
         }
       },
       include: productInclude
