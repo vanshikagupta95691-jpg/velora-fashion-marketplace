@@ -12,7 +12,10 @@ const envSchema = z.object({
 
   CORS_ORIGINS: z.string().default("http://localhost:5173"),
 
-  DATABASE_URL: z.string().url()
+  DATABASE_URL: z.string().url(),
+
+  RAZORPAY_KEY_ID: z.string().trim().optional(),
+  RAZORPAY_KEY_SECRET: z.string().trim().optional()
 });
 
 const result = envSchema.safeParse(process.env);

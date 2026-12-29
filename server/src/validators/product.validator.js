@@ -27,7 +27,7 @@ const productFields = {
   description: z.string().trim().min(10),
   brand: z.string().trim().max(100).nullable().optional(),
   type: z.enum(["NEW", "THRIFT", "RESALE", "RENTAL"]),
-  status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]).optional(),
+  status: z.enum(["DRAFT", "PENDING_APPROVAL", "ACTIVE", "REJECTED", "ARCHIVED"]).optional(),
   condition: z.enum(["NEW", "LIKE_NEW", "GOOD", "FAIR"]).nullable().optional(),
   price: z.number().positive(),
   compareAtPrice: z.number().positive().nullable().optional(),
